@@ -98,7 +98,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fundo').hidden)fecha()})
 const NOMEST={nova:'Nova',aceita:'Para fazer',pronta:'Pronta',entregue:'Entregue',cancelada:'Cancelada'};
 const quando=d=>d<dia()?'Atrasada, '+br(d):d===dia()?'Hoje':d===dia(1)?'Amanhã':new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
 const qtd=i=>i.qtd+(i.unidade==='kg'?' kg de ':i.unidade==='fatia'?' fatia(s) de ':i.unidade==='pacote'?' pacote(s) de ':'x ')+i.nome;
-const zap=f=>{let n=String(f||'').replace(/\D/g,'');if(n.length===10||n.length===11)n='55'+n;return n.length>=12?n:''};
+const zap=f=>{let n=String(f||'').replace(/\D/g,'');if(n.length===10||n.length===11)n='55'+n;return/^55\d{10,11}$/.test(n)?n:''};
 function cartao(p){
   const f=falta(p),pg=pago(p.id),b=(a,t,c)=>`<button class="b ${c||''}" data-a="${a}" data-i="${esc(p.id)}">${t}</button>`,n=zap(p.fone),vivo=p.status!=='entregue'&&p.status!=='cancelada';
   return`<article class="c ${p.status}"><div class="linha"><h3>${esc(p.nome)}</h3><span class="st">${NOMEST[p.status]}</span></div>
@@ -193,7 +193,7 @@ function tLoja(){return`<h2>Dados da loja</h2>
 function editaLoja(){
   janela('Dados da loja',`<label>WhatsApp com DDD<input id="w" type="tel" placeholder="63 90000-0000" value="${esc((LOJA.whatsapp||'').replace(/^55/,''))}"></label><label>Dias de antecedência<input id="an" inputmode="numeric" value="${LOJA.antecedencia}"></label><label class="ck"><input type="checkbox" id="en"${LOJA.entrega?' checked':''}>Faz entrega</label><label>Taxa de entrega<input id="v" inputmode="decimal" placeholder="A combinar" value="${LOJA.taxa?txt(LOJA.taxa):''}"></label>`,'Guardar',()=>{
     const w=$('w').value.trim(),n=zap(w),a=Number($('an').value),v=num($('v').value);
-    if(w&&!n)return'Confira o WhatsApp. Precisa ter o DDD.';if($('an').value.trim()===''||!(a>=0&&a<=60&&a%1===0))return'Escreva a antecedência em dias, de 0 a 60.';if(v!==v)return'Confira a taxa.';
+    if(w&&!n)return'Confira o WhatsApp. São o DDD e mais 9 números.';if($('an').value.trim()===''||!(a>=0&&a<=60&&a%1===0))return'Escreva a antecedência em dias, de 0 a 60.';if(v!==v)return'Confira a taxa.';
     return salvou(Dados.salvar('config','loja',{whatsapp:n,antecedencia:a,entrega:$('en').checked,taxa:v||0}),'Dados guardados');
   });
 }
