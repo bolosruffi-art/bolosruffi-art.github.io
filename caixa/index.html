@@ -110,7 +110,8 @@ function cartao(p){
   <ul>${p.itens.map(i=>`<li>${esc(qtd(i))}</li>`).join('')}</ul>${p.obs?`<p class="peq">Obs.: ${esc(p.obs)}</p>`:''}
   <div class="linha tot"><b>${p.total==null?'Valor a combinar':'Total '+real(p.total)}</b><span>${pg?'Pago '+real(pg):''}${pg&&f?', ':''}${f&&(pg||p.status==='entregue')?'<b class="menos">falta '+real(f)+'</b>':''}</span></div>
   ${p.status==='nova'?b('aceitar','Confirmar pedido','f largo'):vivo?b('entregar','Já entreguei','f largo'):f?b('receber','Receber o que falta','f largo'):''}${n&&vivo?`<a class="b largo" href="https://wa.me/${n}" target="_blank" rel="noopener">Conversar no WhatsApp</a>`:''}
-  ${vivo?`<details><summary>Outras opções</summary>${b('receber',pg?'Receber':'Receber sinal','largo')}${b('valor','Mudar valor','largo')}${b('cancelar',p.status==='nova'?'Recusar encomenda':'Cancelar encomenda','v largo')}</details>`:''}</article>`;
+  ${vivo?b('cancelar',p.status==='nova'?'Recusar pedido':'Cancelar encomenda','v largo'):''}
+  ${vivo?`<details><summary>Receber sinal ou mudar valor</summary>${b('receber',pg?'Receber':'Receber sinal','largo')}${b('valor','Mudar valor','largo')}</details>`:''}</article>`;
 }
 function tEncomendas(){
   const o=(a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora),nov=PED.filter(p=>p.status==='nova').sort(o),ab=PED.filter(p=>p.status==='aceita'||p.status==='pronta').sort(o),fim=PED.filter(p=>p.status==='entregue'||p.status==='cancelada').sort((a,b)=>o(b,a)).slice(0,30);
