@@ -73,10 +73,12 @@ window.onerror=function(m,u,l){var c=document.getElementById('tela');if(!c||c.qu
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="../comum.js?v=5"></script>
-<script src="nuvem.js?v=5"></script>
+<script src="../comum.js?v=6"></script>
+<script src="nuvem.js?v=6"></script>
 <script>
-{
+// Função de verdade, e não um bloco { } solto: o Safari do iPhone 8 perde as variáveis do bloco
+(function(){
+'use strict';
 const $=i=>document.getElementById(i);
 const FORMAS=['Dinheiro','Pix','Cartão'];
 let aba='encomendas',PED=[],LAN=[],PROD=[],LOJA={},data=dia(),porMes=false;
@@ -249,5 +251,5 @@ $('entrar').addEventListener('submit',e=>{e.preventDefault();$('el').textContent
   conta.signInWithEmailAndPassword($('em').value.trim(),$('se').value).then(()=>$('se').value='').catch(x=>$('el').textContent=x.code==='auth/network-request-failed'?'Sem internet.':x.code==='auth/too-many-requests'?'Muitas tentativas. Espere um pouco.':'E-mail ou senha errados.')});
 $('esq').onclick=()=>{const m=$('em').value.trim();if(!m){$('el').textContent='Escreva o e-mail primeiro.';return}
   conta.sendPasswordResetEmail(m).then(()=>$('el').textContent='Se esse e-mail estiver cadastrado, vai chegar um link para trocar a senha.').catch(()=>$('el').textContent='Não deu para enviar. Confira o e-mail.')};
-}
+})();
 </script></body></html>

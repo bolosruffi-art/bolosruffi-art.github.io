@@ -1,7 +1,7 @@
 /* Bolos Ruffi: o que o app de encomendas e o caixa usam em comum.
    Os dados ficam no Firestore: loja.js (cliente, sem login) e caixa/nuvem.js (equipe, com login). */
 // Mudar VERSAO aqui, no version.json e no ?v= dos scripts das duas páginas, sempre juntos.
-const VERSAO=5,RAIZ=document.currentScript.src.replace(/comum\.js.*/,'');
+const VERSAO=6,RAIZ=document.currentScript.src.replace(/comum\.js.*/,'');
 // Página antiga guardada no celular pedindo o arquivo novo: recarrega para não misturar as duas (sumiam os bolos)
 (()=>{const q=Number((document.currentScript.src.match(/[?&]v=(\d+)/)||[])[1]||0);
   try{if(q<VERSAO&&sessionStorage.getItem('ruffi-p')!==String(VERSAO)){sessionStorage.setItem('ruffi-p',VERSAO);location.replace(location.pathname+'?v='+VERSAO+'.'+Date.now())}}catch(_){}
