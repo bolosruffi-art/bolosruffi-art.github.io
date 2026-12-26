@@ -20,7 +20,6 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;-w
 [hidden]{display:none!important}
 header{background:var(--ouro)}header .w{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
 header img{width:130px;height:auto;display:block}
-#teste{background:var(--vinho);color:#fff;font-size:15px;padding:8px 0}
 .linha{display:flex;justify-content:space-between;align-items:center}
 .b{border:2px solid var(--vinho);background:#fff;color:var(--vinho);border-radius:27px;font-weight:700;min-height:54px;padding:10px 20px;margin:10px 8px 0 0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .b.f{background:var(--vinho);color:#fff}.b.v{border-color:var(--verm);color:var(--verm)}.b.largo{width:100%;margin-right:0}
@@ -58,15 +57,19 @@ label.ck{display:flex;align-items:center;min-height:44px}label.ck input{width:26
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:22px;padding:11px 20px;z-index:20;width:max-content;max-width:90%}
 </style></head><body>
 <header><div class="w"><img src="../logo.png" width="640" height="297" alt="Bolos Ruffi"><h1>Caixa</h1></div></header>
-<div id="teste"><p class="w">Modo teste: tudo fica guardado só neste aparelho.</p></div>
-<main class="w" id="tela"></main>
-<nav aria-label="Telas"><div>
+<form class="w" id="entrar" hidden novalidate><h2>Entrar</h2><label>E-mail<input id="em" type="email" autocomplete="username" autocapitalize="none"></label><label>Senha<input id="se" type="password" autocomplete="current-password"></label><p id="el" role="alert" class="menos"></p><button class="b f largo">Entrar</button><button type="button" class="b largo" id="esq">Esqueci a senha</button></form>
+<main class="w" id="tela"><p class="vazio">Abrindo...</p></main>
+<nav hidden aria-label="Telas"><div>
 <button data-aba="encomendas">Encomendas<span id="num" hidden></span></button><button data-aba="dinheiro">Dinheiro</button><button data-aba="produtos">Produtos</button><button data-aba="loja">Loja</button>
 </div></nav>
 <div id="fundo" hidden><form id="jan" role="dialog" aria-modal="true" aria-labelledby="jt" novalidate></form></div>
 <div id="toast" role="status" hidden></div>
 
-<script src="../comum.js?v=2"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../comum.js?v=3"></script>
+<script src="nuvem.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -189,7 +192,7 @@ function tLoja(){return`<h2>Dados da loja</h2>
 <div class="lin"><span>Antecedência mínima</span><b>${LOJA.antecedencia===0?'No mesmo dia':LOJA.antecedencia+(LOJA.antecedencia===1?' dia':' dias')}</b></div>
 <div class="lin"><span>Entrega</span><b>${!LOJA.entrega?'Só retirada':LOJA.taxa?real(LOJA.taxa):'Taxa a combinar'}</b></div>
 <button class="b f largo" data-a="loja" style="margin-top:18px">Mudar dados</button><a class="b largo" href="../">Ver o app de encomendas</a>
-<h2>Terminou de testar?</h2><p>Apaga as encomendas, o dinheiro, os preços e as fotos novas guardados neste aparelho.</p><button class="b v largo" data-a="zerar">Apagar os testes</button>`}
+<button class="b largo" data-a="sair">Sair do caixa</button>`}
 function editaLoja(){
   janela('Dados da loja',`<label>WhatsApp com DDD<input id="w" type="tel" placeholder="63 90000-0000" value="${esc((LOJA.whatsapp||'').replace(/^55/,''))}"></label><label>Dias de antecedência<input id="an" inputmode="numeric" value="${LOJA.antecedencia}"></label><label class="ck"><input type="checkbox" id="en"${LOJA.entrega?' checked':''}>Faz entrega</label><label>Taxa de entrega<input id="v" inputmode="decimal" placeholder="A combinar" value="${LOJA.taxa?txt(LOJA.taxa):''}"></label>`,'Guardar',()=>{
     const w=$('w').value.trim(),n=zap(w),a=Number($('an').value),v=num($('v').value);
@@ -216,14 +219,28 @@ $('tela').addEventListener('click',e=>{
     dia:()=>{porMes=false;pinta()},mes:()=>{porMes=true;pinta()},antes:()=>anda(-1),depois:()=>anda(1),lancar,
     tira:()=>{const l=LAN.find(x=>x.id===b.dataset.i);confirma('Apagar lançamento?',l.desc+', '+real(l.valor),'Apagar',()=>Dados.apagar('lancamentos',l.id))},
     editar:()=>editar(PROD.find(x=>x.id===b.dataset.i)),prodnovo:()=>editar(null),loja:editaLoja,
-    zerar:()=>confirma('Apagar os testes?','Tudo o que foi guardado neste aparelho será apagado. Não dá para desfazer.','Apagar tudo',()=>Dados.zerar())
+    sair:()=>confirma('Sair do caixa?','Para entrar de novo vai precisar da senha.','Sair',()=>firebase.auth().signOut())
   })[b.dataset.a]();
 });
-let pronto=false;
-Dados.ouvir('config',l=>{LOJA=Object.assign({},PADRAO.config.loja,l.find(x=>x.id==='loja'));LOJA.whatsapp=LOJA.whatsapp||PADRAO.config.loja.whatsapp;if(pronto)pinta()});
-Dados.ouvir('lancamentos',l=>{LAN=l;if(pronto)pinta()});
-Dados.ouvir('produtos',l=>{PROD=l.sort((a,b)=>a.ordem-b.ordem);if(pronto)pinta()});
-Dados.ouvir('pedidos',l=>{PED=l;if(pronto)pinta()});
-pronto=true;pinta();
+const conta=firebase.auth(),mostra=(e,n)=>{$('entrar').hidden=!e;$('tela').hidden=e;document.querySelector('nav').hidden=!n};
+Dados.aoErrar(toast);
+conta.onAuthStateChanged(async u=>{
+  Dados.parar();if(!$('fundo').hidden)fecha();
+  if(!u){PED=[];LAN=[];PROD=[];mostra(true,false);return}
+  $('tela').innerHTML='<p class="vazio">Abrindo...</p>';mostra(false,false);
+  try{await Dados.preparar()}catch(e){
+    if(e.code==='permission-denied'){$('tela').innerHTML='<h2>Falta liberar</h2><p>O e-mail '+esc(u.email)+' ainda não tem permissão neste caixa.</p><button class="b largo" data-a="sair">Sair</button>';return}
+  }
+  mostra(false,true);
+  Dados.ouvir('config',l=>{LOJA=Object.assign({},PADRAO.config.loja,l.find(x=>x.id==='loja'));pinta()});
+  Dados.ouvir('lancamentos',l=>{LAN=l;pinta()});
+  Dados.ouvir('produtos',l=>{PROD=l.sort((a,b)=>a.ordem-b.ordem);pinta()});
+  Dados.ouvir('pedidos',l=>{PED=l.map(p=>Object.assign(p,{itens:(Array.isArray(p.itens)?p.itens:[]).filter(i=>i&&typeof i==='object')}));pinta()});
+  pinta();
+});
+$('entrar').addEventListener('submit',e=>{e.preventDefault();$('el').textContent='';
+  conta.signInWithEmailAndPassword($('em').value.trim(),$('se').value).then(()=>$('se').value='').catch(x=>$('el').textContent=x.code==='auth/network-request-failed'?'Sem internet.':x.code==='auth/too-many-requests'?'Muitas tentativas. Espere um pouco.':'E-mail ou senha errados.')});
+$('esq').onclick=()=>{const m=$('em').value.trim();if(!m){$('el').textContent='Escreva o e-mail primeiro.';return}
+  conta.sendPasswordResetEmail(m).then(()=>$('el').textContent='Se esse e-mail estiver cadastrado, vai chegar um link para trocar a senha.').catch(()=>$('el').textContent='Não deu para enviar. Confira o e-mail.')};
 }
 </script></body></html>

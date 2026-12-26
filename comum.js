@@ -1,6 +1,5 @@
-/* Bolos Ruffi: dados usados pelo app de encomendas e pelo caixa.
-   MODO TESTE: tudo fica guardado só no aparelho (localStorage).
-   Ao ligar o Firebase, trocar só o objeto Dados; as telas continuam iguais. */
+/* Bolos Ruffi: o que o app de encomendas e o caixa usam em comum.
+   Os dados ficam no Firestore: loja.js (cliente, sem login) e caixa/nuvem.js (equipe, com login). */
 const PADRAO={
  produtos:{
   banana:{nome:'Bolo de banana',desc:'Macio e fofinho, feito com bananas frescas.',foto:'fotos/banana.jpg',ordem:1},
@@ -14,23 +13,8 @@ const PADRAO={
 };
 Object.values(PADRAO.produtos).forEach(p=>{p.preco=null;p.unidade='un';p.disponivel=true});
 
-const Dados=(()=>{
-  const K='ruffi:',ouvintes=[];
-  const le=c=>{try{const t=localStorage.getItem(K+c);if(t)return JSON.parse(t)}catch(_){}return JSON.parse(JSON.stringify(PADRAO[c]||{}))};
-  const lista=c=>Object.entries(le(c)).map(([id,o])=>Object.assign({},o,{id}));
-  const avisa=c=>ouvintes.forEach(o=>{if(!c||o.c===c)o.f(lista(o.c))});
-  // grava devolve false se o aparelho não deixar guardar (memória cheia, por exemplo)
-  const grava=(c,o)=>{try{localStorage.setItem(K+c,JSON.stringify(o))}catch(_){return false}avisa(c);return true};
-  addEventListener('storage',e=>{if(!e.key)avisa();else if(e.key.indexOf(K)===0)avisa(e.key.slice(K.length))});
-  addEventListener('pageshow',e=>{if(e.persisted)avisa()});
-  return{
-    ouvir(c,f){ouvintes.push({c,f});f(lista(c))},
-    pega:(c,id)=>le(c)[id],
-    salvar(c,id,o){const t=le(c);t[id]=Object.assign({},t[id],o);delete t[id].id;return grava(c,t)},
-    apagar(c,id){const t=le(c);delete t[id];return grava(c,t)},
-    zerar(){['produtos','config','pedidos','lancamentos'].forEach(c=>localStorage.removeItem(K+c));avisa()}
-  };
-})();
+// Identificação pública do projeto no Firebase (não é senha; quem protege são o login e o firestore.rules)
+const FB={apiKey:'AIzaSyDFS-ndZlhQzsXSsPzCMNyfAt3Km229ZsY',authDomain:'bolos-ruffi.firebaseapp.com',projectId:'bolos-ruffi',storageBucket:'bolos-ruffi.firebasestorage.app',messagingSenderId:'926149511470',appId:'1:926149511470:web:bb04e46f1949dff99952bf'};
 
 const UNIDADES={un:'cada',kg:'o kg',fatia:'a fatia',pacote:'o pacote'};
 const novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);

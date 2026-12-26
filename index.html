@@ -86,7 +86,8 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 </div></form></main>
 <div id="barra" class="faixa" hidden><span id="conta"></span><button type="button" id="ir">Continuar</button></div>
 
-<script src="comum.js?v=2"></script>
+<script src="comum.js?v=3"></script>
+<script src="loja.js?v=3"></script>
 <script>
 {
 /* Produtos, preços e dados da loja vêm do caixa (comum.js). */
@@ -153,9 +154,8 @@ function valido(){
   return true;
 }
 $('zap').addEventListener('click',e=>{if(!valido()){e.preventDefault();return}
-  const p=pedidos(),velho=pedidoId&&Dados.pega('pedidos',pedidoId);
-  if(!velho||velho.status!=='nova')pedidoId=novoId();
-  Dados.salvar('pedidos',pedidoId,{status:'nova',criado:Date.now(),nome:$('nome').value.trim(),fone:$('fone').value.trim(),data:$('data').value,hora:$('hora').value,entrega:entrega(),endereco:entrega()?$('endereco').value.trim():'',obs:$('obs').value.trim(),taxa:taxa(),total:fechado(p)?total(p):null,itens:p.map(b=>({nome:b.nome,qtd:cesta[b.id],unidade:b.unidade,preco:b.preco}))});
+  const p=pedidos(),o={status:'nova',nome:$('nome').value.trim().slice(0,80),fone:$('fone').value.trim().slice(0,30),data:$('data').value,hora:$('hora').value.slice(0,5),entrega:entrega(),endereco:entrega()?$('endereco').value.trim().slice(0,300):'',obs:$('obs').value.trim().slice(0,600),taxa:taxa(),total:fechado(p)?total(p):null,itens:p.map(b=>({nome:b.nome,qtd:cesta[b.id],unidade:b.unidade,preco:b.preco}))},t=JSON.stringify(o);
+  if(t!==pedidoId){pedidoId=t;Loja.enviar(Object.assign({criado:Date.now()},o))} // o mesmo pedido não entra duas vezes no caixa
   $('outra').hidden=false;pinta()});
 $('outra').onclick=()=>{cesta={};pedidoId='';mostrarErros=false;['data','hora','obs'].forEach(c=>$(c).value='');$('outra').hidden=true;pinta();scrollTo(0,0)};
 $('copiar').onclick=()=>{if(!valido())return;
@@ -167,8 +167,8 @@ function abre(d){
   if(d.cesta)cesta=d.cesta;pedidoId=d.pedidoId||'';
   if(d.c)CAMPOS.forEach((c,i)=>$(c).value=d.c[i]||'');
   if(d.entrega)$('modo-entrega').checked=true;
-  Dados.ouvir('config',l=>{LOJA=Object.assign({},PADRAO.config.loja,l.find(x=>x.id==='loja'));LOJA.whatsapp=LOJA.whatsapp||PADRAO.config.loja.whatsapp;if($('data').value&&$('data').value<minimo())$('data').value='';if(BOLOS.length)pinta()});
-  Dados.ouvir('produtos',l=>{BOLOS=l.sort((a,b)=>a.ordem-b.ordem);vitrine();pinta()});
+  Loja.abrir((p,l)=>{LOJA=Object.assign({},PADRAO.config.loja,l);LOJA.whatsapp=LOJA.whatsapp||PADRAO.config.loja.whatsapp;
+    BOLOS=p.sort((a,b)=>a.ordem-b.ordem);if($('data').value&&$('data').value<minimo())$('data').value='';vitrine();pinta()});
   olho.observe($('dados'));
 }
 abre();
