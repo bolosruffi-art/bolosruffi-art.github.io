@@ -11,9 +11,9 @@
 <style>
 :root{color-scheme:light;--ouro:#e0a545;--vinho:#5c1413;--tinta:#2e0d0c;--linha:#d9c5bb;--claro:#fbf1df;--verde:#1f6b35;--verm:#b3150f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--tinta);font:17px/1.45 Asap,"Trebuchet MS",sans-serif;padding-bottom:100px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:20px/1.45 Asap,"Trebuchet MS",sans-serif;padding-bottom:100px;-webkit-text-size-adjust:100%}
 h1,h2{font-family:"Dancing Script","Snell Roundhand",cursive;line-height:1.1;margin:0;color:var(--vinho)}
-h1{font-size:32px}h2{font-size:30px;margin:28px 0 10px}h3{font-size:18px;margin:0}p{margin:0}
+h1{font-size:32px}h2{font-size:30px;margin:28px 0 10px}h3{font-size:22px;margin:0}p{margin:0}
 .w{max-width:760px;margin:0 auto;padding:0 16px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #1c5fd0;outline-offset:2px}
@@ -22,20 +22,21 @@ header{background:var(--ouro)}header .w{display:flex;align-items:center;justify-
 header img{width:130px;height:auto;display:block}
 #teste{background:var(--vinho);color:#fff;font-size:15px;padding:8px 0}
 .linha{display:flex;justify-content:space-between;align-items:center}
-.b{border:2px solid var(--vinho);background:#fff;color:var(--vinho);border-radius:24px;font-weight:700;min-height:46px;padding:8px 18px;margin:8px 8px 0 0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b{border:2px solid var(--vinho);background:#fff;color:var(--vinho);border-radius:27px;font-weight:700;min-height:54px;padding:10px 20px;margin:10px 8px 0 0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .b.f{background:var(--vinho);color:#fff}.b.v{border-color:var(--verm);color:var(--verm)}.b.largo{width:100%;margin-right:0}
 .c{border:1.5px solid var(--linha);border-radius:16px;padding:14px 16px;margin-bottom:12px}
 .c.nova{background:var(--claro);border-color:var(--ouro)}
-.c ul{list-style:none;margin:8px 0;padding:0}.peq{font-size:15px}
-.st{font-weight:700;font-size:15px;color:var(--vinho)}.vazio{padding:18px 0}
+.c ul{list-style:none;margin:8px 0;padding:0}.peq{font-size:17px}
+.st{font-weight:700;font-size:17px;color:var(--vinho)}.vazio{padding:18px 0}
+details{margin-top:12px}summary{min-height:48px;display:flex;align-items:center;color:var(--vinho);font-weight:600;text-decoration:underline;cursor:pointer}summary::-webkit-details-marker{display:none}
 .tot{border-top:1px solid var(--linha);padding-top:8px;margin-top:8px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--vinho);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav div{display:flex;max-width:760px;margin:0 auto}
-nav button{flex:1 1 auto;position:relative;border:0;background:none;color:#fff;min-height:60px;font-weight:600;font-size:15px;padding:0 2px}
+nav button{flex:1 1 auto;position:relative;border:0;background:none;color:#fff;min-height:66px;font-weight:600;font-size:16px;padding:0 2px}
 nav button[aria-current=true]{background:var(--ouro);color:var(--vinho);font-weight:700}
 #num{background:var(--ouro);color:var(--vinho);border-radius:12px;font-size:13px;line-height:20px;min-width:20px;padding:0 5px;position:absolute;top:4px;right:4px}nav [aria-current=true] #num{background:var(--vinho);color:#fff}
 .quad{display:grid;grid-template-columns:1fr 1fr 1fr;border:1.5px solid var(--linha);border-radius:16px;margin:14px 0}
-.quad div{padding:12px 6px;text-align:center}.quad div+div{border-left:1.5px solid var(--linha)}.quad b{display:block;font-size:18px;white-space:nowrap}
+.quad div{padding:12px 6px;text-align:center}.quad div+div{border-left:1.5px solid var(--linha)}.quad b{display:block;font-size:clamp(16px,4.7vw,21px);white-space:nowrap}
 .lin{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--linha);padding:8px 0;min-height:52px}
 .lin b{white-space:nowrap;flex:none;margin-left:12px}.mais{color:var(--verde)}.menos{color:var(--verm)}
 .x{border:0;background:none;color:var(--verm);min-width:44px;height:44px;font-size:22px}
@@ -46,7 +47,7 @@ nav button[aria-current=true]{background:var(--ouro);color:var(--vinho);font-wei
 .seg button:first-child{border-radius:23px 0 0 23px}.seg button:last-child{border-radius:0 23px 23px 0;border-left:0}.seg [aria-pressed=true]{background:var(--vinho);color:#fff}
 .data{display:flex}.data button{border:0;background:var(--claro);color:var(--vinho);width:50px;border-radius:12px;font-size:24px}.data input{flex:1;margin:0 8px}
 label{display:block;font-weight:600;margin-bottom:14px}
-input,select,textarea{display:block;width:100%;min-height:48px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;padding:9px 13px;font-size:17px;font-weight:400;margin-top:4px;text-align:left}
+input,select,textarea{display:block;width:100%;min-height:48px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;padding:9px 13px;font-size:20px;font-weight:400;margin-top:4px;text-align:left}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
 label.ck{display:flex;align-items:center;min-height:44px}label.ck input{width:26px;height:26px;min-height:0;margin:0 12px 0 0;flex:none;accent-color:var(--vinho)}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -104,7 +105,8 @@ function cartao(p){
   <p>${p.status==='nova'||!vivo?esc(quando(p.data))+', ':''}${esc(p.hora)}, ${p.entrega?'entregar em '+esc(p.endereco):'vem buscar'}</p>
   <ul>${p.itens.map(i=>`<li>${esc(qtd(i))}</li>`).join('')}</ul>${p.obs?`<p class="peq">Obs.: ${esc(p.obs)}</p>`:''}
   <div class="linha tot"><b>${p.total==null?'Valor a combinar':'Total '+real(p.total)}</b><span>${pg?'Pago '+real(pg):''}${pg&&f?', ':''}${f&&(pg||p.status==='entregue')?'<b class="menos">falta '+real(f)+'</b>':''}</span></div>
-  <div>${p.status==='nova'?b('aceitar','Aceitar','f'):p.status==='aceita'?b('pronta','Ficou pronta','f'):p.status==='pronta'?b('entregar','Entregue','f'):''}${vivo||f?b('receber',vivo&&!pg?'Receber sinal':'Receber'):''}${vivo?b('valor','Mudar valor'):''}${n&&vivo?`<a class="b" href="https://wa.me/${n}" target="_blank" rel="noopener">WhatsApp</a>`:''}${vivo?b('cancelar',p.status==='nova'?'Recusar':'Cancelar','v'):''}</div></article>`;
+  ${p.status==='nova'?b('aceitar','Aceitar encomenda','f largo'):p.status==='aceita'?b('pronta','Ficou pronta','f largo'):p.status==='pronta'?b('entregar','Já entreguei','f largo'):f?b('receber','Receber o que falta','f largo'):''}${n&&vivo?`<a class="b largo" href="https://wa.me/${n}" target="_blank" rel="noopener">Conversar no WhatsApp</a>`:''}
+  ${vivo?`<details><summary>Outras opções</summary>${b('receber',pg?'Receber':'Receber sinal','largo')}${b('valor','Mudar valor','largo')}${b('cancelar',p.status==='nova'?'Recusar encomenda':'Cancelar encomenda','v largo')}</details>`:''}</article>`;
 }
 function tEncomendas(){
   const o=(a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora),nov=PED.filter(p=>p.status==='nova').sort(o),ab=PED.filter(p=>p.status==='aceita'||p.status==='pronta').sort(o),fim=PED.filter(p=>p.status==='entregue'||p.status==='cancelada').sort((a,b)=>o(b,a)).slice(0,30);
@@ -150,7 +152,7 @@ function tDinheiro(){
   return`<div class="seg"><button data-a="dia" aria-pressed="${!porMes}">Dia</button><button data-a="mes" aria-pressed="${porMes}">Mês</button></div>
   <div class="data"><button data-a="antes" aria-label="Anterior">‹</button>${porMes?`<input id="dt" readonly aria-label="Mês" value="${data.slice(5,7)}/${data.slice(0,4)}">`:`<input id="dt" type="date" aria-label="Dia" value="${data}">`}<button data-a="depois" aria-label="Próximo">›</button></div>
   <div class="quad"><div>Entrou<b class="mais">${real(en)}</b></div><div>Saiu<b class="menos">${real(sa)}</b></div><div>Sobrou<b>${real(en-sa)}</b></div></div>
-  <button class="b f largo" data-a="lancar">Lançar entrada, despesa ou perda</button>
+  <button class="b f largo" data-a="lancar">Anotar dinheiro</button>
   <h2>Recebido por forma</h2>${FORMAS.map(f=>`<div class="lin"><span>${f}</span><b>${real(s('entrada',f))}</b></div>`).join('')}
   ${pe?`<div class="lin"><span>Perdas (não saem do dinheiro)</span><b>${real(pe)}</b></div>`:''}
   <h2>Lançamentos</h2>${l.length?l.map(x=>`<div class="lin"><span style="flex:1">${esc(x.desc)}<br><span class="peq">${porMes?br(x.data)+', ':''}${x.tipo==='perda'?'Perda':x.tipo==='saida'?'Despesa, '+esc(x.forma):esc(x.forma)}</span></span><b class="${x.tipo==='entrada'?'mais':'menos'}">${real(x.valor)}</b><button class="x" data-a="tira" data-i="${esc(x.id)}" aria-label="Apagar ${esc(x.desc)}">×</button></div>`).join(''):'<p class="vazio">Nada lançado ainda.</p>'}`;
@@ -207,7 +209,7 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 $('tela').addEventListener('change',e=>{if(e.target.id==='dt'&&e.target.value){data=e.target.value;pinta()}});
 $('tela').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const p=PED.find(x=>x.id===b.dataset.i),st=(s,t)=>salvou(Dados.salvar('pedidos',p.id,{status:s}),t);
-  ({novo:anotar,aceitar:()=>p.total==null?mudaValor(p,()=>{fecha();st('aceita','Encomenda aceita')}):st('aceita','Encomenda aceita'),pronta:()=>st('pronta','Marcada como pronta'),
+  ({novo:anotar,aceitar:()=>st('aceita','Encomenda aceita'),pronta:()=>st('pronta','Marcada como pronta'),
     entregar:()=>p.total==null?mudaValor(p,q=>receber(q,true)):falta(p)?receber(p,true):st('entregue','Encomenda entregue'),
     receber:()=>p.total==null?mudaValor(p,q=>receber(q)):falta(p)?receber(p):toast('Já está tudo pago'),valor:()=>mudaValor(p),
     cancelar:()=>confirma((p.status==='nova'?'Recusar':'Cancelar')+' a encomenda?',p.nome+(pago(p.id)?'. Já foram pagos '+real(pago(p.id))+'. Se devolver, lance como despesa.':''),p.status==='nova'?'Recusar':'Cancelar encomenda',()=>Dados.salvar('pedidos',p.id,{status:'cancelada'})),
