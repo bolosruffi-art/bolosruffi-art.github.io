@@ -88,8 +88,8 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 </div></form></main>
 <div id="barra" class="faixa" hidden><span id="conta"></span><button type="button" id="ir">Continuar</button></div>
 
-<script src="comum.js?v=3"></script>
-<script src="loja.js?v=3"></script>
+<script src="comum.js?v=4"></script>
+<script src="loja.js?v=4"></script>
 <script>
 {
 /* Produtos, preços e dados da loja vêm do caixa (comum.js). */
@@ -159,6 +159,8 @@ $('zap').addEventListener('click',e=>{if(!valido()){e.preventDefault();return}
   const p=pedidos(),o={status:'nova',nome:$('nome').value.trim().slice(0,80),fone:$('fone').value.trim().slice(0,30),data:$('data').value,hora:$('hora').value.slice(0,5),entrega:entrega(),endereco:entrega()?$('endereco').value.trim().slice(0,300):'',obs:$('obs').value.trim().slice(0,600),taxa:taxa(),total:fechado(p)?total(p):null,itens:p.map(b=>({nome:b.nome,qtd:cesta[b.id],unidade:b.unidade,preco:b.preco}))},t=JSON.stringify(o);
   if(t!==pedidoId){pedidoId=t;Loja.enviar(Object.assign({criado:Date.now()},o))} // o mesmo pedido não entra duas vezes no caixa
   $('outra').hidden=false;pinta()});
+Loja.anotado(()=>$('aviso').textContent='Pedido anotado! Agora é só apertar enviar no WhatsApp.');
+aoAtualizar(()=>true); // a cesta e o formulário ficam guardados, pode recarregar
 $('outra').onclick=()=>{cesta={};pedidoId='';mostrarErros=false;['data','hora','obs'].forEach(c=>$(c).value='');$('outra').hidden=true;pinta();scrollTo(0,0)};
 $('copiar').onclick=()=>{if(!valido())return;
   const ok=()=>$('aviso').textContent='Pedido copiado. Agora é só colar na conversa.',nao=()=>$('aviso').textContent='Não deu para copiar. Use o botão do WhatsApp.';

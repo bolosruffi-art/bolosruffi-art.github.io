@@ -69,8 +69,8 @@ label.ck{display:flex;align-items:center;min-height:44px}label.ck input{width:26
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="../comum.js?v=3"></script>
-<script src="nuvem.js?v=3"></script>
+<script src="../comum.js?v=4"></script>
+<script src="nuvem.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -226,6 +226,7 @@ $('tela').addEventListener('click',e=>{
 });
 const conta=firebase.auth(),mostra=(e,n)=>{$('entrar').hidden=!e;$('tela').hidden=e;document.querySelector('nav').hidden=!n};
 Dados.aoErrar(toast);
+aoAtualizar(()=>$('fundo').hidden&&!$('se').value);
 conta.onAuthStateChanged(async u=>{
   Dados.parar();if(!$('fundo').hidden)fecha();
   if(!u){PED=[];LAN=[];PROD=[];mostra(true,false);return}

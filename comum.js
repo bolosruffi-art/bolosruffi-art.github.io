@@ -23,3 +23,13 @@ const real=v=>(v<0?'-':'')+'R$\u00a0'+Math.abs(v).toFixed(2).replace('.',',').re
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dia=n=>{const d=new Date();d.setDate(d.getDate()+(n||0));return iso(d)};
 const br=s=>String(s||'').split('-').reverse().join('/');
+
+// Versão nova no ar: recarrega sozinho quando a pessoa abre ou volta ao app. Mudar aqui e no version.json juntos.
+const VERSAO=4,RAIZ=document.currentScript.src.replace(/comum\.js.*/,'');
+const aoAtualizar=pode=>{
+  const ve=()=>{if(document.hidden)return;fetch(RAIZ+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+    let ja;try{ja=sessionStorage.getItem('ruffi-v')}catch(_){return}
+    if(j.v>VERSAO&&ja!==String(j.v)&&pode()){sessionStorage.setItem('ruffi-v',j.v);location.replace(location.pathname+'?v='+j.v)}
+  }).catch(()=>{})};
+  ve();document.addEventListener('visibilitychange',ve);
+};
