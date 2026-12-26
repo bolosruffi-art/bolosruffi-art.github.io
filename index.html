@@ -86,7 +86,7 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 </div></form></main>
 <div id="barra" class="faixa" hidden><span id="conta"></span><button type="button" id="ir">Continuar</button></div>
 
-<script src="comum.js?v=1"></script>
+<script src="comum.js?v=2"></script>
 <script>
 {
 /* Produtos, preços e dados da loja vêm do caixa (comum.js). */
@@ -167,7 +167,7 @@ function abre(d){
   if(d.cesta)cesta=d.cesta;pedidoId=d.pedidoId||'';
   if(d.c)CAMPOS.forEach((c,i)=>$(c).value=d.c[i]||'');
   if(d.entrega)$('modo-entrega').checked=true;
-  Dados.ouvir('config',l=>{LOJA=Object.assign({},PADRAO.config.loja,l.find(x=>x.id==='loja'));if($('data').value&&$('data').value<minimo())$('data').value='';if(BOLOS.length)pinta()});
+  Dados.ouvir('config',l=>{LOJA=Object.assign({},PADRAO.config.loja,l.find(x=>x.id==='loja'));LOJA.whatsapp=LOJA.whatsapp||PADRAO.config.loja.whatsapp;if($('data').value&&$('data').value<minimo())$('data').value='';if(BOLOS.length)pinta()});
   Dados.ouvir('produtos',l=>{BOLOS=l.sort((a,b)=>a.ordem-b.ordem);vitrine();pinta()});
   olho.observe($('dados'));
 }

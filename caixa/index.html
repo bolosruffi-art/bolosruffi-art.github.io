@@ -66,7 +66,7 @@ label.ck{display:flex;align-items:center;min-height:44px}label.ck input{width:26
 <div id="fundo" hidden><form id="jan" role="dialog" aria-modal="true" aria-labelledby="jt" novalidate></form></div>
 <div id="toast" role="status" hidden></div>
 
-<script src="../comum.js?v=1"></script>
+<script src="../comum.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -220,7 +220,7 @@ $('tela').addEventListener('click',e=>{
   })[b.dataset.a]();
 });
 let pronto=false;
-Dados.ouvir('config',l=>{LOJA=Object.assign({},PADRAO.config.loja,l.find(x=>x.id==='loja'));if(pronto)pinta()});
+Dados.ouvir('config',l=>{LOJA=Object.assign({},PADRAO.config.loja,l.find(x=>x.id==='loja'));LOJA.whatsapp=LOJA.whatsapp||PADRAO.config.loja.whatsapp;if(pronto)pinta()});
 Dados.ouvir('lancamentos',l=>{LAN=l;if(pronto)pinta()});
 Dados.ouvir('produtos',l=>{PROD=l.sort((a,b)=>a.ordem-b.ordem);if(pronto)pinta()});
 Dados.ouvir('pedidos',l=>{PED=l;if(pronto)pinta()});

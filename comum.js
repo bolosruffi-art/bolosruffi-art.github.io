@@ -10,7 +10,7 @@ const PADRAO={
   rosquinha:{nome:'Rosquinha assada',desc:'Trançada e douradinha, com coco ralado por cima.',foto:'fotos/rosquinha.jpg',ordem:5},
   frita:{nome:'Rosquinha frita',desc:'Trançada e dourada, passada no açúcar.',foto:'fotos/frita.jpg',ordem:6}
  },
- config:{loja:{whatsapp:'',antecedencia:1,entrega:true,taxa:0}}
+ config:{loja:{whatsapp:'5562991619843',antecedencia:1,entrega:true,taxa:0}}
 };
 Object.values(PADRAO.produtos).forEach(p=>{p.preco=null;p.unidade='un';p.disponivel=true});
 
