@@ -88,8 +88,12 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 </div></form></main>
 <div id="barra" class="faixa" hidden><span id="conta"></span><button type="button" id="ir">Continuar</button></div>
 
-<script src="comum.js?v=4"></script>
-<script src="loja.js?v=4"></script>
+<script>
+/* Se algo não abrir neste celular, mostra um aviso em vez de deixar a tela vazia */
+window.onerror=function(m,u,l){var c=document.getElementById('bolos');if(!c||c.querySelector('.bolo,.c,.prod'))return;c.innerHTML='<div style="background:#fff;border-radius:18px;padding:20px;margin:12px 0"><p><b>Não carregou direito.</b></p><p><a href="?v='+Date.now()+'" style="color:#5c1413;font-weight:700">Toque aqui para carregar de novo</a></p><p id="falha" style="font-size:14px"></p></div>';document.getElementById('falha').textContent=m+' ('+String(u).split('/').pop()+':'+l+')'};
+</script>
+<script src="comum.js?v=5"></script>
+<script src="loja.js?v=5"></script>
 <script>
 {
 /* Produtos, preços e dados da loja vêm do caixa (comum.js). */
@@ -165,7 +169,7 @@ $('outra').onclick=()=>{cesta={};pedidoId='';mostrarErros=false;['data','hora','
 $('copiar').onclick=()=>{if(!valido())return;
   const ok=()=>$('aviso').textContent='Pedido copiado. Agora é só colar na conversa.',nao=()=>$('aviso').textContent='Não deu para copiar. Use o botão do WhatsApp.';
   try{navigator.clipboard.writeText(texto()).then(ok,nao)}catch(_){nao()}};
-const olho=new IntersectionObserver(v=>{noForm=v[0].isIntersecting;pinta()},{rootMargin:'0px 0px -35% 0px'});
+const olho=!window.IntersectionObserver?{observe(){}}:new IntersectionObserver(v=>{noForm=v[0].isIntersecting;pinta()},{rootMargin:'0px 0px -35% 0px'});
 function abre(d){
   try{if(!d||!d.c)d=JSON.parse(localStorage.getItem(CHAVE))||{}}catch(_){d={}}
   if(d.cesta)cesta=d.cesta;pedidoId=d.pedidoId||'';

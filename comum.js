@@ -1,5 +1,12 @@
 /* Bolos Ruffi: o que o app de encomendas e o caixa usam em comum.
    Os dados ficam no Firestore: loja.js (cliente, sem login) e caixa/nuvem.js (equipe, com login). */
+// Mudar VERSAO aqui, no version.json e no ?v= dos scripts das duas páginas, sempre juntos.
+const VERSAO=5,RAIZ=document.currentScript.src.replace(/comum\.js.*/,'');
+// Página antiga guardada no celular pedindo o arquivo novo: recarrega para não misturar as duas (sumiam os bolos)
+(()=>{const q=Number((document.currentScript.src.match(/[?&]v=(\d+)/)||[])[1]||0);
+  try{if(q<VERSAO&&sessionStorage.getItem('ruffi-p')!==String(VERSAO)){sessionStorage.setItem('ruffi-p',VERSAO);location.replace(location.pathname+'?v='+VERSAO+'.'+Date.now())}}catch(_){}
+})();
+
 const PADRAO={
  produtos:{
   banana:{nome:'Bolo de banana',desc:'Macio e fofinho, feito com bananas frescas.',foto:'fotos/banana.jpg',ordem:1},
@@ -24,8 +31,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const dia=n=>{const d=new Date();d.setDate(d.getDate()+(n||0));return iso(d)};
 const br=s=>String(s||'').split('-').reverse().join('/');
 
-// Versão nova no ar: recarrega sozinho quando a pessoa abre ou volta ao app. Mudar aqui e no version.json juntos.
-const VERSAO=4,RAIZ=document.currentScript.src.replace(/comum\.js.*/,'');
+// Versão nova no ar: recarrega sozinho quando a pessoa abre ou volta ao app.
 const aoAtualizar=pode=>{
   const ve=()=>{if(document.hidden)return;fetch(RAIZ+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
     let ja;try{ja=sessionStorage.getItem('ruffi-v')}catch(_){return}
