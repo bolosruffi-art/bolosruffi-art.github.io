@@ -105,7 +105,7 @@ function cartao(p){
   <p>${p.status==='nova'||!vivo?esc(quando(p.data))+', ':''}${esc(p.hora)}, ${p.entrega?'entregar em '+esc(p.endereco):'vem buscar'}</p>
   <ul>${p.itens.map(i=>`<li>${esc(qtd(i))}</li>`).join('')}</ul>${p.obs?`<p class="peq">Obs.: ${esc(p.obs)}</p>`:''}
   <div class="linha tot"><b>${p.total==null?'Valor a combinar':'Total '+real(p.total)}</b><span>${pg?'Pago '+real(pg):''}${pg&&f?', ':''}${f&&(pg||p.status==='entregue')?'<b class="menos">falta '+real(f)+'</b>':''}</span></div>
-  ${p.status==='nova'?b('aceitar','Aceitar encomenda','f largo'):p.status==='aceita'?b('pronta','Ficou pronta','f largo'):p.status==='pronta'?b('entregar','Já entreguei','f largo'):f?b('receber','Receber o que falta','f largo'):''}${n&&vivo?`<a class="b largo" href="https://wa.me/${n}" target="_blank" rel="noopener">Conversar no WhatsApp</a>`:''}
+  ${p.status==='nova'?b('aceitar','Confirmar pedido','f largo'):vivo?b('entregar','Já entreguei','f largo'):f?b('receber','Receber o que falta','f largo'):''}${n&&vivo?`<a class="b largo" href="https://wa.me/${n}" target="_blank" rel="noopener">Conversar no WhatsApp</a>`:''}
   ${vivo?`<details><summary>Outras opções</summary>${b('receber',pg?'Receber':'Receber sinal','largo')}${b('valor','Mudar valor','largo')}${b('cancelar',p.status==='nova'?'Recusar encomenda':'Cancelar encomenda','v largo')}</details>`:''}</article>`;
 }
 function tEncomendas(){
@@ -209,7 +209,7 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 $('tela').addEventListener('change',e=>{if(e.target.id==='dt'&&e.target.value){data=e.target.value;pinta()}});
 $('tela').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const p=PED.find(x=>x.id===b.dataset.i),st=(s,t)=>salvou(Dados.salvar('pedidos',p.id,{status:s}),t);
-  ({novo:anotar,aceitar:()=>st('aceita','Encomenda aceita'),pronta:()=>st('pronta','Marcada como pronta'),
+  ({novo:anotar,aceitar:()=>st('aceita','Pedido confirmado'),
     entregar:()=>p.total==null?mudaValor(p,q=>receber(q,true)):falta(p)?receber(p,true):st('entregue','Encomenda entregue'),
     receber:()=>p.total==null?mudaValor(p,q=>receber(q)):falta(p)?receber(p):toast('Já está tudo pago'),valor:()=>mudaValor(p),
     cancelar:()=>confirma((p.status==='nova'?'Recusar':'Cancelar')+' a encomenda?',p.nome+(pago(p.id)?'. Já foram pagos '+real(pago(p.id))+'. Se devolver, lance como despesa.':''),p.status==='nova'?'Recusar':'Cancelar encomenda',()=>Dados.salvar('pedidos',p.id,{status:'cancelada'})),
